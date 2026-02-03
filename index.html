@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Para mi San Valentín ❤️</title>
+  <link rel="stylesheet" href="estilos/estilos.css">
+</head>
+<body>
+
+  <div class="background" id="bg"></div>
+
+  <div class="carta">
+    <h1>¿Quieres ser mi San Valentín? ❤️</h1>
+
+    <p>
+      Desde aquel primer día de secundaria, 
+      cuando con tan solo mirar tu peinado me pareciste tan linda, 
+      supe que algo en mí iba a cambiar contigo. 
+      Desde ese día, en la calma de la madrugada y sin que yo lo notara, 
+      fuiste robando de mi pecho mi corazón y mi alma, 
+      hasta que dejaron de pertenecerme para ser completamente tuyos.
+    </p>
+
+    <p>
+      Sé que no puedo prometerte que siempre tendremos días buenos 
+      ni que siempre estaremos de acuerdo, 
+      pero sí puedo ofrecerte quedarme, 
+      acompañarte y apoyarte en esta joven vida que estamos construyendo juntos, 
+      paso a paso.
+    </p>
+
+    <p>
+     Por eso hoy quiero preguntarte, Camila, mi amor:
+      ¿te gustaría compartir este San Valentín conmigo?
+    </p>
+
+    <div class="firma">
+      Con amor,<br />
+      Jonathan
+    </div>
+  </div>
+
+  <audio id="musica" loop>
+    <source src="musicamp3/musica.mp3" type="audio/mpeg">
+  </audio>
+
+  <button class="music-btn" onclick="toggleMusic()">🤎Candy🤎</button>
+
+  <script>
+    const musica = document.getElementById('musica');
+    let sonando = false;
+
+    function toggleMusic() {
+      sonando ? musica.pause() : musica.play();
+      sonando = !sonando;
+    }
+
+    const bg = document.getElementById('bg');
+    const colores = ['#c1121f', '#1b7f5c'];
+    let posiciones = [];
+
+    function crearCorazon() {
+      let x, intentos = 0;
+      do {
+        x = Math.random() * 100;
+        intentos++;
+      } while (posiciones.some(p => Math.abs(p - x) < 6) && intentos < 30);
+
+      posiciones.push(x);
+      if (posiciones.length > 25) posiciones.shift();
+
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.style.left = x + 'vw';
+      heart.style.backgroundColor = colores[Math.floor(Math.random() * colores.length)];
+      heart.style.animationDuration = (18 + Math.random() * 8) + 's';
+
+      bg.appendChild(heart);
+      setTimeout(() => heart.remove(), 30000);
+    }
+
+    setInterval(crearCorazon, 350);
+    // ----- FOTOS FLOTANTES -----
+
+const fotos = [
+  'fotos/foto1.jpg',
+  'fotos/foto2.jpg',
+  'fotos/foto3.jpg'
+];
+
+function crearFoto() {
+  let x, intentos = 0;
+  do {
+    x = Math.random() * 100;
+    intentos++;
+  } while (posiciones.some(p => Math.abs(p - x) < 12) && intentos < 30);
+
+  posiciones.push(x);
+  if (posiciones.length > 25) posiciones.shift();
+
+  const img = document.createElement('img');
+  img.src = fotos[Math.floor(Math.random() * fotos.length)];
+  img.className = 'foto';
+  img.style.left = x + 'vw';
+  img.style.animationDuration = (25 + Math.random() * 15) + 's';
+
+  bg.appendChild(img);
+
+  setTimeout(() => img.remove(), 45000);
+}
+
+setInterval(crearFoto, 2500);
+
+  </script>
+
+</body>
+</html>
